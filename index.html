@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZOVRIX</title>
+
+<style>
+  
+.profile-details input {
+  display: block;
+  width: 90%;
+  padding: 12px;
+  margin: 10px auto;
+  border: 1px solid #1769E0;
+  border-radius: 8px;
+}
+
+.profile-details button {
+  background: #1769E0;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+}
+
+.profile-box {
+  text-align: center;
+  padding: 20px;
+}
+
+.profile-box img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #1769E0;
+}
+
+.profile-box button {
+  background: #1769E0;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5fb;
+  color: #172554;
+}
+header {
+  background: #1769e0;
+  color: white;
+  padding: 18px;
+  font-size: 27px;
+  font-weight: bold;
+}
+.tagline {
+  font-size: 11px;
+  margin-top: 4px;
+}
+.stories {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  background: white;
+  padding: 16px;
+}
+.story {
+  min-width: 65px;
+  text-align: center;
+  font-size: 12px;
+}
+.circle {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #1769e0;
+  color: white;
+  display: grid;
+  place-items: center;
+  margin: auto auto 6px;
+  font-size: 22px;
+}
+.post {
+  background: white;
+  margin: 14px;
+  padding: 15px;
+  border-radius: 14px;
+}
+.post-image {
+  background: #dbeafe;
+  height: 190px;
+  display: grid;
+  place-items: center;
+  color: #1769e0;
+  font-size: 25px;
+  margin-top: 12px;
+  border-radius: 10px;
+}
+button {
+  border: 0;
+  background: #1769e0;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 5px;
+}
+nav span {
+  color: #1769e0;
+  font-size: 14px;
+}
+main {
+  padding-bottom: 75px;
+}
+  
+.create-box {
+  background: white;
+  margin: 14px;
+  padding: 16px;
+  border-radius: 14px;
+}
+.create-box h3 {
+  color: #1769e0;
+}
+.create-box input,
+.create-box textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+.create-box textarea {
+  min-height: 75px;
+}
+#preview {
+  max-width: 100%;
+  max-height: 300px;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+  
+.auth-box {
+  background: white;
+  margin: 15px;
+  padding: 20px;
+  border-radius: 15px;
+}
+.auth-box h2 {
+  color: #1769e0;
+}
+.auth-box input {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+.auth-box button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+}
+#userStatus {
+  color: #1769e0;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<header>
+  
+<div class="auth-box">
+  <h2>💙 ZOVRIX Account</h2>
+
+  <p id="userStatus">Please Login or Create Account</p>
+
+  <input
+    type="text"
+    id="userName"
+    placeholder="Your Name">
+
+  <input
+    type="email"
+    id="userEmail"
+    placeholder="Email Address">
+
+  <input
+    type="password"
+    id="userPassword"
+    placeholder="Password (minimum 6 characters)">
+
+  <button onclick="signup()">Create Account</button>
+
+  <button onclick="login()">Login</button>
+
+<button onclick="googleLogin()" id="googleBtn">
+  🌐 Continue with Google
+</button>
+
+  <button onclick="logout()">Logout</button>
+</div>
+  ZOVRIX
+  <div class="tagline">Connect • Share • Explore</div>
+</header>
+
+<main>
+  
+<div class="create-box">
+  <h3>＋ Create New Post</h3>
+
+  <input
+    type="file"
+    id="mediaFile"
+    accept="image/*,video/*"
+    onchange="previewMedia()">
+
+  <textarea
+    id="caption"
+    placeholder="What's on your mind?">
+  </textarea>
+
+  <div id="mediaPreview"></div>
+
+  <button onclick="sharePost()">
+    Share Post
+  </button>
+</div>
+
+<div id="newPosts"></div>
+  <div class="stories">
+    <div class="story"><div class="circle">+</div>Your Story</div>
+    <div class="story"><div class="circle">S</div>Santosh</div>
+    <div class="story"><div class="circle">A</div>Ajay</div>
+    <div class="story"><div class="circle">R</div>Rahul</div>
+  </div>
+
+  <div class="post">
+    <b>Welcome to ZOVRIX 💙</b>
+    <div class="post-image">Your Posts Here</div>
+    <button onclick="likePost(this)">♡ Like</button>
+    <button onclick="commentPost()">Comment</button>
+  </div>
+</main>
+
+<nav>
+  <span>⌂ Home</span>
+  <span>⌕ Search</span>
+  <span>＋ Post</span>
+  <span>♡ Likes</span>
+  <span>☺ Profile</span>
+</nav>
+<div class="profile-box">
+  <img id="profilePhoto"
+       src="https://via.placeholder.com/100"
+       alt="Profile Photo">
+
+  <h3 id="profileName">Your Name</h3>
+
+  <input type="file"
+         id="photoInput"
+         accept="image/*"
+         hidden>
+
+  <button onclick="document.getElementById('photoInput').click()">
+    Change Profile Photo
+  </button>
+</div>
+
+<div class="profile-details">
+  <h3>Edit Profile</h3>
+
+  <input type="text" id="displayName"
+         placeholder="Enter your name">
+
+  <input type="text" id="userName"
+         placeholder="Enter username">
+
+  <button onclick="saveProfile()">Save Profile</button>
+
+  <p id="profileMessage"></p>
+</div>
+
+
+<script>
+function likePost(button) {
+  button.innerText =
+    button.innerText.includes("Like")
+    ? "♥ Liked"
+    : "♡ Like";
+}
+
+function commentPost() {
+  alert("Welcome to ZOVRIX Comments!");
+}
+  
+let selectedMedia = null;
+
+function previewMedia() {
+  const file = document.getElementById("mediaFile").files[0];
+  const preview = document.getElementById("mediaPreview");
+
+  preview.innerHTML = "";
+  selectedMedia = null;
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/") &&
+      !file.type.startsWith("video/")) {
+    alert("Please select an image or video.");
+    return;
+  }
+
+  selectedMedia = file;
+  const url = URL.createObjectURL(file);
+
+  if (file.type.startsWith("image/")) {
+    const img = document.createElement("img");
+    img.src = url;
+    img.id = "preview";
+    preview.appendChild(img);
+  } else {
+    const video = document.createElement("video");
+    video.src = url;
+    video.id = "preview";
+    video.controls = true;
+    preview.appendChild(video);
+  }
+}
+
+function sharePost() {
+  const caption = document.getElementById("caption").value;
+  const file = selectedMedia;
+
+  if (!file) {
+    alert("Please select a photo or video!");
+    return;
+  }
+
+  const post = document.createElement("div");
+  post.className = "post";
+
+  const title = document.createElement("b");
+  title.textContent = "ZOVRIX User 💙";
+  post.appendChild(title);
+
+  const text = document.createElement("p");
+  text.textContent = caption;
+  post.appendChild(text);
+
+  const url = URL.createObjectURL(file);
+  let media;
+
+  if (file.type.startsWith("image/")) {
+    media = document.createElement("img");
+  } else {
+    media = document.createElement("video");
+    media.controls = true;
+  }
+
+  media.src = url;
+  media.style.width = "100%";
+  media.style.maxHeight = "350px";
+  media.style.objectFit = "contain";
+  media.style.borderRadius = "10px";
+
+  post.appendChild(media);
+
+  const like = document.createElement("button");
+  like.textContent = "♡ Like";
+  like.onclick = function() {
+    like.textContent =
+      like.textContent === "♡ Like" ? "♥ Liked" : "♡ Like";
+  };
+
+  post.appendChild(like);
+
+  document.getElementById("newPosts").prepend(post);
+
+  document.getElementById("caption").value = "";
+  document.getElementById("mediaFile").value = "";
+  document.getElementById("mediaPreview").innerHTML = "";
+  selectedMedia = null;
+
+  alert("Post added to ZOVRIX!");
+}
+  
+document.getElementById("photoInput").addEventListener("change", function(event) {
+  const file = event.target.files[0];
+
+  if (file && file.type.startsWith("image/")) {
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+      document.getElementById("profilePhoto").src = e.target.result;
+    };
+
+    reader.readAsDataURL(file);
+  }
+});
+</script>
+  
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_AUTH_DOMAIN",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_STORAGE_BUCKET",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+
+  const auth = firebase.auth();
+
+function signup() {
+  const name = document.getElementById("userName").value.trim();
+  const email = document.getElementById("userEmail").value.trim();
+  const password = document.getElementById("userPassword").value;
+
+  if (!name || !email || password.length < 6) {
+    alert("Please enter name, email and password (minimum 6 characters).");
+    return;
+  }
+
+  auth.createUserWithEmailAndPassword(email, password)
+    .then((result) => {
+      return result.user.updateProfile({
+        displayName: name
+      });
+    })
+    .then(() => {
+      alert("ZOVRIX Account Created Successfully!");
+    })
+    .catch((error) => {
+      alert(error.message);
+    });
+}
+
+function login() {
+  const email = document.getElementById("userEmail").value.trim();
+  const password = document.getElementById("userPassword").value;
+
+  auth.signInWithEmailAndPassword(email, password)
+    .then(() => {
+      alert("Login Successful! Welcome to ZOVRIX 💙");
+    })
+    .catch((error) => {
+      alert(error.message);
+    });
+}
+
+function logout() {
+  auth.signOut()
+    .then(() => {
+      alert("You are logged out!");
+    });
+}
+
+auth.onAuthStateChanged((user) => {
+  const status = document.getElementById("userStatus");
+
+  if (user) {
+    status.textContent = "Welcome, " + (user.displayName || user.email);
+  } else {
+    status.textContent = "Please Login or Create Account";
+  }
+});
+  console.log("ZOVRIX Firebase Connected!");
+  
+function saveProfile() {
+  const name = document.getElementById("displayName").value.trim();
+  const username = document.getElementById("userName").value.trim();
+
+  if (!name || !username) {
+    document.getElementById("profileMessage").textContent =
+      "Please enter both fields!";
+    return;
+  }
+
+  if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+    document.getElementById("profileMessage").textContent =
+      "Username must be 3-20 letters, numbers or underscores.";
+    return;
+  }
+
+  localStorage.setItem("zovrixName", name);
+  localStorage.setItem("zovrixUsername", username);
+
+  document.getElementById("profileName").textContent = name;
+  document.getElementById("profileMessage").textContent =
+    "Profile saved successfully!";
+}
+  
+async function saveProfile() {
+  const name = document.getElementById("displayName").value.trim();
+  const username = document.getElementById("userName").value.trim();
+  const message = document.getElementById("profileMessage");
+
+  const user = firebase.auth().currentUser;
+
+  if (!user) {
+    message.textContent = "Please login first!";
+    return;
+  }
+
+  if (!name || !/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+    message.textContent = "Enter valid name and username!";
+    return;
+  }
+
+  try {
+    await firebase.firestore()
+      .collection("users")
+      .doc(user.uid)
+      .set({
+        name: name,
+        username: username,
+        email: user.email,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+
+    document.getElementById("profileName").textContent = name;
+    message.textContent = "Profile saved to Firebase!";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+  
+async function loadProfile() {
+  const user = firebase.auth().currentUser;
+
+  if (!user) return;
+
+  try {
+    const doc = await firebase.firestore()
+      .collection("users")
+      .doc(user.uid)
+      .get();
+
+    if (doc.exists) {
+      const data = doc.data();
+
+      document.getElementById("displayName").value =
+        data.name || "";
+
+      document.getElementById("userName").value =
+        data.username || "";
+
+      document.getElementById("profileName").textContent =
+        data.name || "Your Name";
+    }
+  } catch (error) {
+    console.log("Profile loading error:", error);
+  }
+}
+
+firebase.auth().onAuthStateChanged(function(user) {
+  if (user) {
+    loadProfile();
+  }
+});
+  
+function googleLogin() {
+  const provider = new firebase.auth.GoogleAuthProvider();
+
+  firebase.auth().signInWithRedirect(provider)
+    .catch(function(error) {
+      alert(error.message);
+    });
+}
+</script>
+</body>
+</html>
+</body>
+</html>
