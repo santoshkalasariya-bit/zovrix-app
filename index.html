@@ -426,14 +426,14 @@ document.getElementById("photoInput").addEventListener("change", function(event)
 
 <script>
   const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_AUTH_DOMAIN",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_STORAGE_BUCKET",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
-  };
-
+  apiKey: "AIzaSyBBrJwwTiihsD1bMAp3wAy-1OmVnBRL28s",
+  authDomain: "zovrix-f608c.firebaseapp.com",
+  projectId: "zovrix-f608c",
+  storageBucket: "zovrix-f608c.firebasestorage.app",
+  messagingSenderId: "729348998475",
+  appId: "1:729348998475:web:ad2d1147d5dfa842eb54ce",
+  measurementId: "G-S7P314C750"
+};
   firebase.initializeApp(firebaseConfig);
 
   const auth = firebase.auth();
@@ -594,7 +594,159 @@ function googleLogin() {
       alert(error.message);
     });
 }
+  
+async function createZovrixPost() {
+  const user = firebase.auth().currentUser;
+  const caption = document
+    .getElementById("zovrixPostCaption").value.trim();
+
+  if (!user) {
+    alert("Please login first!");
+    return;
+  }
+
+  if (!caption) {
+    alert("Please write something!");
+    return;
+  }
+
+  try {
+    const profile = await firebase.firestore()
+      .collection("users")
+      .doc(user.uid).get();
+
+    const data = profile.exists ? profile.data() : {};
+
+    await firebase.firestore().collection("posts").add({
+      userId: user.uid,
+      username: data.username || user.email,
+      caption: caption,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    document.getElementById("zovrixPostCaption").value = "";
+
+    alert("Post shared successfully!");
+    loadZovrixPosts();
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function loadZovrixPosts() {
+  const feed = document.getElementById("zovrixPostFeed");
+
+  try {
+    const snapshot = await firebase.firestore()
+      .collection("posts")
+      .orderBy("createdAt", "desc")
+      .limit(20)
+      .get();
+
+    feed.innerHTML = "<h3>Recent Posts</h3>";
+
+    snapshot.forEach(function(doc) {
+      const post = doc.data();
+
+      const item = document.createElement("div");
+      const name = document.createElement("b");
+      const caption = document.createElement("p");
+
+      name.textContent = post.username || "ZOVRIX User";
+      caption.textContent = post.caption || "";
+
+      item.appendChild(name);
+      item.appendChild(caption);
+      feed.appendChild(item);
+    });
+
+  } catch (error) {
+    console.log(error.message);
+  }
+}
+  
+async function createZovrixPost() {
+  const user = firebase.auth().currentUser;
+  const caption = document.getElementById("zovrixPostCaption").value.trim();
+
+  if (!user) {
+    alert("Please login first!");
+    return;
+  }
+
+  if (!caption) {
+    alert("Write something!");
+    return;
+  }
+
+  try {
+    await firebase.firestore().collection("posts").add({
+      userId: user.uid,
+      caption: caption,
+      username: user.email,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    document.getElementById("zovrixPostCaption").value = "";
+    alert("Post shared successfully!");
+    loadZovrixPosts();
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function loadZovrixPosts() {
+  const feed = document.getElementById("zovrixPostFeed");
+
+  try {
+    const snapshot = await firebase.firestore()
+      .collection("posts")
+      .orderBy("createdAt", "desc")
+      .get();
+
+    feed.innerHTML = "<h3>Recent Posts</h3>";
+
+    snapshot.forEach(function(doc) {
+      const post = doc.data();
+      const item = document.createElement("div");
+      item.textContent = (post.username || "User") + ": " + post.caption;
+      feed.appendChild(item);
+    });
+
+  } catch (error) {
+    console.log(error.message);
+  }
+}
 </script>
+  
+<div class="zovrix-post-box">
+  <h3>Create a Post</h3>
+
+  <textarea
+    id="zovrixPostCaption"
+    placeholder="What's on your mind?"
+  ></textarea>
+
+  <button onclick="createZovrixPost()">
+    Share Post
+  </button>
+</div>
+<div id="zovrixPostFeed">
+  <h3>Recent Posts</h3>
+</div>
+<div class="zovrix-post-box">
+  <h3>Create a Post</h3>
+  <textarea id="zovrixPostCaption"
+    placeholder="What's on your mind?"></textarea>
+  <button onclick="createZovrixPost()">
+    Share Post
+  </button>
+</div>
+<div id="zovrixPostFeed">
+  <h3>Recent Posts</h3>
+</div>
 </body>
 </html>
 </body>
