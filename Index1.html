@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZOVRIX</title>
+<style>
+:root{--blue:#1769e0;--ink:#172033;--muted:#687386;--bg:#f3f6fb;--card:#fff;--line:#e3e9f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,Arial}
+header{background:var(--blue);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+header b{font-size:22px;letter-spacing:1px}main{max-width:900px;margin:18px auto;padding:0 12px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+button,.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer}
+button.secondary{background:#e8effb;color:#174d9e}button.danger{background:#b42318}
+input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;margin:5px 0 10px;font:inherit;background:#fff}
+textarea{min-height:75px;resize:vertical}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0;box-shadow:0 2px 8px #15294a0a}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.muted,small{color:var(--muted)}.hidden{display:none!important}
+.postmedia{max-width:100%;max-height:440px;border-radius:10px;margin-top:8px}.pill{background:#edf3ff;color:#174d9e;border-radius:20px;padding:4px 9px;font-size:12px}
+#status{padding:9px;border-radius:9px;background:#fff5d8;color:#694b00;margin:10px 0}
+video{width:100%;max-height:360px;background:#101828;border-radius:12px}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+</style>
+</head>
+<body>
+<header><b>ZOVRIX</b><span>Connect • Share • Explore</span></header>
+<main>
+<div id="status">Firebase config ઉમેર્યા પછી જ એપ જોડાશે. પહેલા private testing કરો.</div>
+<section id="auth" class="card">
+<h2>Welcome to ZOVRIX</h2>
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password (ઓછામાં ઓછા 6 અક્ષર)">
+<div class="row"><button id="signup">Sign up</button><button id="login" class="secondary">Login</button><button id="google" class="secondary">Google login</button></div>
+</section>
+<section id="app" class="hidden">
+<div class="card row"><div><b id="who"></b><div class="muted" id="uid"></div></div><button id="logout" class="secondary">Logout</button></div>
+<nav>
+<button data-tab="feed">Feed</button><button data-tab="profile">Profile</button><button data-tab="stories">Stories</button><button data-tab="chats">Chats</button><button data-tab="live">Live video</button><button data-tab="alerts">Notifications</button>
+</nav>
+<section id="feed" class="tab">
+<div class="card"><h3>નવી Post</h3><textarea id="postText" placeholder="શું શેર કરવું છે?"></textarea><input id="postFile" type="file" accept="image/*,video/*"><button id="publish">Post કરો</button></div>
+<div id="posts"></div>
+</section>
+<section id="profile" class="tab hidden">
+<div class="card"><h3>Profile</h3><input id="displayName" placeholder="તમારું નામ"><input id="username" placeholder="Username (જેમ કે santosh123)"><input id="avatar" type="file" accept="image/*"><button id="saveProfile">Save profile</button><p id="profileInfo" class="muted"></p></div>
+</section>
+<section id="stories" class="tab hidden">
+<div class="card"><h3>24 કલાકની Story</h3><textarea id="storyText" placeholder="ટૂંકી story લખો"></textarea><button id="addStory">Story ઉમેરો</button></div><div id="storyList"></div>
+</section>
+<section id="chats" class="tab hidden">
+<div class="card"><h3>નવો chat</h3><input id="chatUser" placeholder="સામેની વ્યક્તિનું ચોક્કસ username"><button id="startDM">Personal chat ખોલો</button><hr><h3>Group chat બનાવો</h3><input id="groupName" placeholder="Group નામ"><input id="groupUsers" placeholder="બીજા usernames, comma થી અલગ"><button id="createGroup">Group બનાવો</button></div>
+<div class="card"><h3>તમારા chats</h3><div id="chatList"></div></div>
+<div id="chatRoom" class="card hidden"><h3 id="chatTitle">Chat</h3><div id="messages"></div><textarea id="messageText" placeholder="Message લખો"></textarea><div class="row"><button id="sendMessage">Send</button><button id="recordAudio" class="secondary">Audio record</button><button id="recordVideo" class="secondary">Video record</button></div><input id="chatMedia" type="file" accept="image/*,video/*,audio/*"><button id="sendMedia" class="secondary">File મોકલો</button><p id="recordStatus" class="muted"></p></div>
+</section>
+<section id="live" class="tab hidden">
+<div class="card"><h3>Private live call (WebRTC)</h3><p class="muted">આ સુવિધા માટે બે test accounts, HTTPS અને Firestore rules જરૂરી છે. અજાણ્યા લોકો સાથે live call ન કરો.</p><input id="callUser" placeholder="સામેના વ્યક્તિનું username"><div class="row"><button id="callStart">Call શરૂ કરો</button><button id="callAnswer" class="secondary">Incoming call જવાબ</button><button id="callHang" class="danger">Call બંધ</button></div><video id="localVideo" autoplay muted playsinline></video><video id="remoteVideo" autoplay playsinline></video><p id="callStatus" class="muted"></p></div>
+</section>
+<section id="alerts" class="tab hidden"><div class="card"><h3>In-app notifications</h3><div id="alertList"></div></div></section>
+</section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script>
+// 1) Firebase Console > Project settings > Your apps > Web app > SDK setup: copy ALL values here.
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDu4sP0lTRTV5qjtJt7JCEJAOpGVcRrCSQ",
+  authDomain: "zovrix-social-2026.firebaseapp.com",
+  projectId: "zovrix-social-2026",
+  storageBucket: "zovrix-social-2026.firebasestorage.app",
+  messagingSenderId: "636396854879",
+  appId: "1:636396854879:web:2495a0c339c09188f845ea",
+  measurementId: "G-LD5L0F7L8M"
+};
+const $ = id => document.getElementById(id);
+const say = s => {$("status").textContent=s};
+const configOK = firebaseConfig.apiKey.startsWith("AIza") && !firebaseConfig.projectId.includes("PASTE");
+let auth,db,storage,user,activeChat=null,chatUnsub=null,postUnsub=null,mediaRecorder=null,recordChunks=[],pc=null,localStream=null,callDoc=null;
+if(configOK){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();storage=firebase.storage();say("Firebase config દેખાય છે. Login કરી શકો.");}
+else say("હજુ Firebase config બાકી છે: ઉપરના firebaseConfig માં તમારા project ના બધા સાચા values મૂકો.");
+function need(){if(!configOK)throw Error("પહેલા Firebase config મૂકો.");if(!user)throw Error("પહેલા login કરો.");}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function upload(file,path){if(!file)return null;if(file.size>40*1024*1024)throw Error("ફાઇલ 40 MB કરતાં નાની હોવી જોઈએ.");let r=storage.ref(path);await r.put(file);return await r.getDownloadURL();}
+async function myProfile(){let s=await db.collection("users").doc(user.uid).get();return s.exists?s.data():{}}
+$("signup").onclick=async()=>{try{need();await auth.createUserWithEmailAndPassword($("email").value,$("password").value);}catch(e){say(e.message)}};
+$("login").onclick=async()=>{try{need();await auth.signInWithEmailAndPassword($("email").value,$("password").value)}catch(e){say(e.message)}};
+$("google").onclick=async()=>{try{need();await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){say(e.message)}};
+$("logout").onclick=()=>auth.signOut();
+if(configOK)auth.onAuthStateChanged(async u=>{user=u;$("auth").classList.toggle("hidden",!!u);$("app").classList.toggle("hidden",!u);if(!u){if(postUnsub)postUnsub();return;}let p=await myProfile();$("who").textContent=p.displayName||u.email;$("uid").textContent=u.email;$("displayName").value=p.displayName||"";$("username").value=p.username||"";$("profileInfo").textContent=p.username?"@"+p.username:"Profile હજી બનાવ્યું નથી";loadPosts();loadStories();loadChats();loadAlerts();});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden");});
+$("saveProfile").onclick=async()=>{try{need();let username=$("username").value.trim().toLowerCase().replace(/^@/,"");if(!/^[a-z0-9_]{3,20}$/.test(username))throw Error("Username 3-20 અક્ષરનો, અંગ્રેજી અક્ષર/આંકડા/_ જ રાખો.");let avatar=await upload($("avatar").files[0],`users/${user.uid}/avatar`);await db.collection("users").doc(user.uid).set({displayName:$("displayName").value.trim(),username,avatar:avatar||null,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});$("profileInfo").textContent="@"+username;say("Profile save થઈ.");}catch(e){say(e.message)}};
+$("publish").onclick=async()=>{try{need();let file=$("postFile").files[0],url=await upload(file,`posts/${user.uid}/${Date.now()}_${file?.name||"file"}`);await db.collection("posts").add({uid:user.uid,text:$("postText").value.trim(),media:url||null,mediaType:file?.type||null,createdAt:firebase.firestore.FieldValue.serverTimestamp()});$("postText").value="";$("postFile").value="";}catch(e){say(e.message)}};
+function loadPosts(){postUnsub=db.collection("posts").orderBy("createdAt","desc").limit(40).onSnapshot(s=>{$("posts").innerHTML="";s.forEach(d=>{let p=d.data(),el=document.createElement("div");el.className="card";el.innerHTML=`<b>${esc(p.uid===user.uid?"You":p.uid.slice(0,8))}</b><p>${esc(p.text||"")}</p>${p.media?(p.mediaType?.startsWith("video")?`<video class="postmedia" controls src="${esc(p.media)}"></video>`:`<img class="postmedia" src="${esc(p.media)}">`):""}<div class="row"><button class="secondary">Like</button><span class="muted">${p.createdAt?.toDate?.().toLocaleString()||"હમણાં"}</span></div><input placeholder="Comment" id="c${d.id}"><button class="secondary" data-comment="${d.id}">Comment</button><div id="comments${d.id}"></div>`;el.querySelector("button").onclick=()=>db.collection("posts").doc(d.id).collection("likes").doc(user.uid).set({uid:user.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});el.querySelector("[data-comment]").onclick=()=>{let v=$("c"+d.id).value.trim();if(v)db.collection("posts").doc(d.id).collection("comments").add({uid:user.uid,text:v,createdAt:firebase.firestore.FieldValue.serverTimestamp()});};$("posts").appendChild(el);});},e=>say("Feed: "+e.message));}
+$("addStory").onclick=async()=>{try{need();let t=$("storyText").value.trim();if(!t)throw Error("Story લખો.");await db.collection("stories").add({uid:user.uid,text:t,createdAt:firebase.firestore.FieldValue.serverTimestamp(),expiresAt:firebase.firestore.Timestamp.fromDate(new Date(Date.now()+86400000))});$("storyText").value="";}catch(e){say(e.message)}};
+function loadStories(){db.collection("stories").where("expiresAt",">",firebase.firestore.Timestamp.now()).orderBy("expiresAt").limit(50).onSnapshot(s=>{$("storyList").innerHTML="";s.forEach(d=>{let x=d.data(),p=document.createElement("div");p.className="card";p.innerHTML=`<span class="pill">24h story</span><p>${esc(x.text)}</p><small>${esc(x.uid.slice(0,8))}</small>`;$("storyList").appendChild(p);});},e=>say("Stories: "+e.message));}
+async function findUser(name){let s=await db.collection("users").where("username","==",name.toLowerCase().replace(/^@/,"")).limit(1).get();if(s.empty)throw Error("આ username મળ્યું નથી.");return s.docs[0];}
+async function openChat(id,title){activeChat=id;$("chatTitle").textContent=title;$("chatRoom").classList.remove("hidden");if(chatUnsub)chatUnsub();chatUnsub=db.collection("chats").doc(id).collection("messages").orderBy("createdAt","asc").limit(100).onSnapshot(s=>{$("messages").innerHTML="";s.forEach(d=>{let m=d.data(),p=document.createElement("div");p.className="card";p.innerHTML=`<b>${m.uid===user.uid?"You":esc(m.uid.slice(0,7))}</b><p>${esc(m.text||"")}</p>${m.url?(m.type?.startsWith("audio")?`<audio controls src="${esc(m.url)}"></audio>`:m.type?.startsWith("video")?`<video controls class="postmedia" src="${esc(m.url)}"></video>`:`<a href="${esc(m.url)}" target="_blank" rel="noopener">ફાઇલ જુઓ</a>`):""}`;$("messages").appendChild(p);});$("messages").scrollTop=$("messages").scrollHeight;},e=>say("Chat: "+e.message));}
+$("startDM").onclick=async()=>{try{need();let p=await findUser($("chatUser").value.trim());if(p.id===user.uid)throw Error("પોતાને chat કરી શકાતો નથી.");let ids=[user.uid,p.id].sort(),id=ids.join("_");await db.collection("chats").doc(id).set({type:"dm",members:ids,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});await openChat(id,"Personal chat");}catch(e){say(e.message)}};
+$("createGroup").onclick=async()=>{try{need();let names=$("groupUsers").value.split(",").map(x=>x.trim()).filter(Boolean),members=[user.uid];for(let n of names){let p=await findUser(n);if(!members.includes(p.id))members.push(p.id);}if(members.length<2)throw Error("ઓછામાં ઓછો એક member ઉમેરો.");let ref=await db.collection("chats").add({type:"group",name:$("groupName").value.trim()||"New group",members,createdBy:user.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await openChat(ref.id,$("groupName").value||"Group");loadChats();}catch(e){say(e.message)}};
+function loadChats(){db.collection("chats").where("members","array-contains",user.uid).onSnapshot(s=>{$("chatList").innerHTML="";s.forEach(d=>{let c=d.data(),b=document.createElement("button");b.className="secondary";b.textContent=c.name||(c.type==="group"?"Group":"Personal chat");b.onclick=()=>openChat(d.id,b.textContent);$("chatList").appendChild(b);});},e=>say("Chat list: "+e.message));}
+$("sendMessage").onclick=async()=>{try{need();if(!activeChat)throw Error("Chat ખોલો.");let t=$("messageText").value.trim();if(!t)return;await db.collection("chats").doc(activeChat).collection("messages").add({uid:user.uid,text:t,createdAt:firebase.firestore.FieldValue.serverTimestamp()});await db.collection("chats").doc(activeChat).set({updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});$("messageText").value="";}catch(e){say(e.message)}};
+$("sendMedia").onclick=async()=>{try{need();if(!activeChat)throw Error("પહેલા chat ખોલો.");let f=$("chatMedia").files[0];if(!f)throw Error("ફાઇલ પસંદ કરો.");let url=await upload(f,`chats/${activeChat}/${user.uid}/${Date.now()}_${f.name}`);await db.collection("chats").doc(activeChat).collection("messages").add({uid:user.uid,url,type:f.type,text:"",createdAt:firebase.firestore.FieldValue.serverTimestamp()});$("chatMedia").value="";}catch(e){say(e.message)}};
+async function record(kind){try{need();if(!activeChat)throw Error("પહેલા chat ખોલો.");let stream=await navigator.mediaDevices.getUserMedia(kind==="audio"?{audio:true}:{audio:true,video:true});let mime=kind==="audio"?"audio/webm":"video/webm";mediaRecorder=new MediaRecorder(stream);recordChunks=[];mediaRecorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};mediaRecorder.onstop=async()=>{try{let blob=new Blob(recordChunks,{type:mediaRecorder.mimeType||mime}),f=new File([blob],`${kind}-${Date.now()}.webm`,{type:blob.type}),url=await upload(f,`chats/${activeChat}/${user.uid}/${f.name}`);await db.collection("chats").doc(activeChat).collection("messages").add({uid:user.uid,url,type:blob.type,text:"",createdAt:firebase.firestore.FieldValue.serverTimestamp()});}catch(e){say(e.message)}stream.getTracks().forEach(t=>t.stop());};mediaRecorder.start();$("recordStatus").textContent=`${kind} recording ચાલુ છે. આ જ બટન ફરી દબાવી રોકો.`;}catch(e){say(e.message)}}
+function stopRecord(){if(mediaRecorder?.state==="recording"){mediaRecorder.stop();$("recordStatus").textContent="Recording upload થઈ રહી છે...";return true;}return false}
+$("recordAudio").onclick=()=>stopRecord()||record("audio");$("recordVideo").onclick=()=>stopRecord()||record("video");
+function loadAlerts(){db.collection("notifications").where("to","==",user.uid).orderBy("createdAt","desc").limit(30).onSnapshot(s=>{$("alertList").innerHTML="";s.forEach(d=>{let n=d.data(),p=document.createElement("p");p.textContent=n.text||"નવી notification";$("alertList").appendChild(p);});},e=>say("Notifications: "+e.message));}
+// Simple one-to-one WebRTC demo. Firestore signaling and TURN are required for reliable calls.
+async function startCall(){need();let target=await findUser($("callUser").value.trim());let callRef=db.collection("calls").doc();callDoc=callRef;localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:true});$("localVideo").srcObject=localStream;pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));pc.ontrack=e=>$("remoteVideo").srcObject=e.streams[0];let offerCandidates=callRef.collection("offerCandidates"),answerCandidates=callRef.collection("answerCandidates");pc.onicecandidate=e=>{if(e.candidate)offerCandidates.add(e.candidate.toJSON())};let offer=await pc.createOffer();await pc.setLocalDescription(offer);await callRef.set({from:user.uid,to:target.id,offer:{type:offer.type,sdp:offer.sdp},createdAt:firebase.firestore.FieldValue.serverTimestamp()});callRef.onSnapshot(async s=>{let data=s.data();if(!pc.currentRemoteDescription&&data?.answer)await pc.setRemoteDescription(new RTCSessionDescription(data.answer));});answerCandidates.onSnapshot(s=>s.docChanges().forEach(c=>{if(c.type==="added")pc.addIceCandidate(new RTCIceCandidate(c.doc.data())).catch(()=>{})}));$("callStatus").textContent="Call offer મોકલ્યો. સામેના account એ Incoming call જવાબ દબાવવું.";}
+async function answerCall(){need();let s=await db.collection("calls").where("to","==",user.uid).orderBy("createdAt","desc").limit(1).get();if(s.empty)throw Error("Incoming call નથી.");callDoc=s.docs[0].ref;let data=s.docs[0].data();localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:true});$("localVideo").srcObject=localStream;pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));pc.ontrack=e=>$("remoteVideo").srcObject=e.streams[0];let answerCandidates=callDoc.collection("answerCandidates");pc.onicecandidate=e=>{if(e.candidate)answerCandidates.add(e.candidate.toJSON())};await pc.setRemoteDescription(new RTCSessionDescription(data.offer));let answer=await pc.createAnswer();await pc.setLocalDescription(answer);await callDoc.update({answer:{type:answer.type,sdp:answer.sdp}});callDoc.collection("offerCandidates").onSnapshot(s=>s.docChanges().forEach(c=>{if(c.type==="added")pc.addIceCandidate(new RTCIceCandidate(c.doc.data())).catch(()=>{})}));$("callStatus").textContent="Call જોડાઈ રહી છે.";}
+$("callStart").onclick=()=>startCall().catch(e=>say(e.message));$("callAnswer").onclick=()=>answerCall().catch(e=>say(e.message));$("callHang").onclick=async()=>{if(pc)pc.close();if(localStream)localStream.getTracks().forEach(t=>t.stop());$("localVideo").srcObject=null;$("remoteVideo").srcObject=null;if(callDoc)await callDoc.delete().catch(()=>{});pc=null;localStream=null;callDoc=null;$("callStatus").textContent="Call બંધ."};
+</script>
+</body>
+</html>
